@@ -1,0 +1,615 @@
+
+.media-upload-section {
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 12px;
+  border: 2px dashed var(--border-color);
+}
+
+.section-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.section-hint i {
+  color: var(--primary);
+  font-size: 1.1rem;
+}
+
+.media-upload-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.upload-box {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.upload-box:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  border: 2px dashed var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.upload-label:hover {
+  border-color: var(--primary);
+  background: linear-gradient(135deg, #e7f3ff 0%, #f0f8ff 100%);
+}
+
+.upload-label i {
+  font-size: 3rem;
+  color: var(--primary);
+  margin-bottom: 0.75rem;
+}
+
+.upload-label span {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.upload-label input[type="file"] {
+  display: none;
+}
+
+.preview-box {
+  margin-top: 1rem;
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.preview-box img {
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  display: block;
+  border-radius: 8px;
+}
+
+.preview-box audio {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.audio-preview {
+  background: var(--light-bg);
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.remove-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: rgba(239, 68, 68, 0.9);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1.2rem;
+}
+
+.audio-preview .remove-btn {
+  position: static;
+  width: 100%;
+  border-radius: 8px;
+  margin-top: 0.5rem;
+}
+
+.remove-btn:hover {
+  background: rgba(220, 38, 38, 1);
+  transform: scale(1.1);
+}
+
+/* ==================== LANGUAGE SELECTOR ==================== */
+
+.language-selector {
+  position: relative;
+}
+
+.btn-language {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--light-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.btn-language:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.language-dropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  background: white;
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  padding: 0.5rem;
+  min-width: 180px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.language-selector:hover .language-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.language-dropdown button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.language-dropdown button:hover {
+  background: var(--light-bg);
+}
+
+.language-dropdown button.active {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  font-weight: 600;
+}
+
+/* Account Dropdown */
+.account-dropdown-container {
+  position: relative;
+  display: inline-block;
+}
+
+.account-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 200px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.account-dropdown-container:hover .account-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.account-dropdown::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: 16px;
+  width: 12px;
+  height: 12px;
+  background: white;
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+
+.account-dropdown button {
+  width: 100%;
+  padding: 10px 16px;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 14px;
+  color: #334155;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.account-dropdown button i {
+  font-size: 16px;
+  width: 20px;
+}
+
+.account-dropdown button:hover {
+  background: rgba(99, 102, 241, 0.08);
+  color: #6366f1;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: #e2e8f0;
+  margin: 8px 0;
+}
+
+.account-dropdown .logout-btn {
+  color: #ef4444;
+}
+
+.account-dropdown .logout-btn:hover {
+  background: rgba(239, 68, 68, 0.08);
+  color: #dc2626;
+}
+
+.flag {
+  font-size: 1.5rem;
+  filter: brightness(0) invert(1);
+}
+
+/* ==================== FOOTER LANGUAGE LIST ==================== */
+
+.footer .language-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.footer .language-list button {
+  display: block;
+  padding: 0.4rem 0;
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.footer .language-list button:hover {
+  color: var(--primary);
+}
+
+.footer .language-list button.active {
+  color: white;
+  font-weight: 600;
+}
+
+.footer .language-list .flag {
+  margin-right: 0.5rem;
+  font-size: 1rem;
+  filter: brightness(0) invert(1);
+}
+
+/* ==================== DARK MODE ==================== */
+
+.dark-mode .media-upload-section {
+  background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+  border-color: #374151;
+}
+
+.dark-mode .upload-box {
+  background: #1f2937;
+}
+
+.dark-mode .upload-label {
+  border-color: #374151;
+  background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+}
+
+.dark-mode .upload-label:hover {
+  border-color: var(--primary);
+  background: linear-gradient(135deg, #1e3a5f 0%, #172a45 100%);
+}
+
+.dark-mode .audio-preview {
+  background: #111827;
+}
+
+.dark-mode .btn-language {
+  background: #1f2937;
+  border-color: #374151;
+  color: #e5e7eb;
+}
+
+.dark-mode .btn-language:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.dark-mode .language-dropdown {
+  background: #1f2937;
+  border: 1px solid #374151;
+}
+
+.dark-mode .language-dropdown button {
+  color: #e5e7eb;
+}
+
+.dark-mode .language-dropdown button:hover {
+  background: #111827;
+}
+
+.dark-mode .language-dropdown button.active {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+}
+
+/* Dark Mode Account Dropdown */
+.dark-mode .account-dropdown {
+  background: #1e293b;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.dark-mode .account-dropdown::before {
+  background: #1e293b;
+}
+
+.dark-mode .account-dropdown button {
+  color: #e2e8f0;
+}
+
+.dark-mode .account-dropdown button:hover {
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+}
+
+.dark-mode .dropdown-divider {
+  background: #334155;
+}
+
+.dark-mode .account-dropdown .logout-btn {
+  color: #f87171;
+}
+
+.dark-mode .account-dropdown .logout-btn:hover {
+  background: rgba(248, 113, 113, 0.15);
+  color: #ef4444;
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 768px) {
+  .media-upload-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .upload-label {
+    padding: 1.5rem;
+  }
+  
+  .upload-label i {
+    font-size: 2rem;
+  }
+  
+  .language-dropdown {
+    right: auto;
+    left: 0;
+  }
+}
+
+/* ==================== FLASHCARD GAME (Quizlet Style) ==================== */
+.flashcard-game {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.flashcard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.flashcard-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #586380;
+}
+
+.flashcard-container {
+  perspective: 1200px;
+  margin: 2rem 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.flashcard {
+  position: relative;
+  width: 100%;
+  height: 450px;
+  transition: transform 0.5s cubic-bezier(0.4, 0.0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flashcard.flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-front,
+.flashcard-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  background: #ffffff;
+  border: 2px solid #f6f7fb;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.flashcard-container:hover .flashcard-front,
+.flashcard-container:hover .flashcard-back {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.16);
+  border-color: #4255ff;
+}
+
+.flashcard-front {
+  background: #ffffff;
+  color: #2e3856;
+}
+
+.flashcard-back {
+  background: #f6f7fb;
+  color: #2e3856;
+  transform: rotateY(180deg);
+}
+
+.flashcard-label {
+  position: absolute;
+  top: 1.5rem;
+  left: 2rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #939bb4;
+}
+
+.flashcard-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+}
+
+.flashcard-content p {
+  font-size: 2rem;
+  line-height: 1.5;
+  margin: 0;
+  font-weight: 500;
+  color: #2e3856;
+}
+
+.flashcard-hint {
+  position: absolute;
+  bottom: 1.5rem;
+  font-size: 0.9rem;
+  color: #939bb4;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.flashcard-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.flashcard-controls .btn {
+  min-width: 120px;
+  height: 48px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.flashcard-controls .btn-primary {
+  background: #4255ff;
+  border: none;
+}
+
+.flashcard-controls .btn-primary:hover {
+  background: #3644d9;
+  transform: translateY(-2px);
+}
+
+.flashcard-controls .btn-secondary {
+  background: #ffffff;
+  border: 2px solid #d9dde8;
+  color: #586380;
+}
+
+.flashcard-controls .btn-secondary:hover {
+  border-color: #4255ff;
+  color: #4255ff;
+  transform: translateY(-2px);
+}
+
+.dark-mode .flashcard-front,
+.dark-mode .flashcard-back {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.dark-mode .flashcard-back {
+  background: #0f172a;
+}
+
+.dark-mode .flashcard-content p,
+.dark-mode .flashcard-label {
+  color: #e2e8f0;
+}
+
+.dark-mode .flashcard-hint {
+  color: #94a3b8;
+}
+
+.dark-mode .flashcard-container:hover .flashcard-front,
+.dark-mode .flashcard-container:hover .flashcard-back {
+  border-color: #4255ff;
+}

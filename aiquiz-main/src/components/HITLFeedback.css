@@ -1,0 +1,138 @@
+.hitl-feedback-panel {
+  background: var(--light-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+  box-shadow: var(--shadow-md);
+}
+
+.hitl-header h4 {
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.hitl-question-preview {
+  background: white;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border-left: 4px solid var(--primary);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.hitl-label {
+  display: block;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.hitl-rating-section {
+  margin-bottom: 1.5rem;
+}
+
+.hitl-rating-slider {
+  position: relative;
+}
+
+.hitl-rating-slider .form-range {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--primary);
+}
+
+.rating-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+.rating-emoji {
+  text-align: center;
+  font-size: 2rem;
+  margin-top: 0.5rem;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.hitl-tags-section {
+  margin-bottom: 1.5rem;
+}
+
+.hitl-tags-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.hitl-tag {
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  background: white;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hitl-tag:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.hitl-tag.selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.hitl-custom-tag {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hitl-custom-tag .form-control {
+  flex: 1;
+  font-size: 0.85rem;
+}
+
+.hitl-notes-section {
+  margin-bottom: 1.5rem;
+}
+
+.hitl-notes-section textarea {
+  resize: none;
+  font-size: 0.9rem;
+}
+
+.hitl-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+/* Dark mode support */
+.app-wrapper.dark-mode .hitl-question-preview,
+.app-wrapper.dark-mode .hitl-tag {
+  background: #1f2937;
+}
+
+.app-wrapper.dark-mode .hitl-question-preview,
+.app-wrapper.dark-mode .hitl-tag {
+  color: var(--text-secondary);
+  border-color: var(--border-color);
+}

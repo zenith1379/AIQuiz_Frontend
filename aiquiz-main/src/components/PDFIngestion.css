@@ -1,0 +1,160 @@
+.pdf-ingestion-panel {
+  background: var(--light-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.pdf-header h4 {
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.pdf-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.pdf-dropzone {
+  border: 2px dashed var(--border-color);
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pdf-dropzone:hover:not(.has-file) {
+  border-color: var(--primary);
+  background: white;
+  transform: translateY(-2px);
+}
+
+.pdf-dropzone.has-file {
+  cursor: default;
+  padding: 1rem;
+}
+
+.dropzone-content i {
+  font-size: 3rem;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.dropzone-content p {
+  color: var(--text-primary);
+  font-weight: 500;
+  margin: 0;
+}
+
+.dropzone-hint {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.pdf-file-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pdf-file-info > i {
+  font-size: 2.5rem;
+  color: var(--danger);
+}
+
+.file-details {
+  flex: 1;
+  text-align: left;
+}
+
+.file-name {
+  display: block;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.file-size {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.btn-process-pdf {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.75rem;
+}
+
+.pdf-progress {
+  margin-top: 1rem;
+}
+
+.pdf-progress .progress {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.progress-text {
+  display: block;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+.pdf-topics-section {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.topics-label {
+  display: block;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.topics-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.topic-chip {
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  background: white;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.topic-chip:hover {
+  background: var(--light-bg);
+}
+
+.topic-chip.selected {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-generate {
+  width: 100%;
+  padding: 0.75rem;
+}
+
+/* Dark mode */
+.app-wrapper.dark-mode .pdf-dropzone,
+.app-wrapper.dark-mode .topic-chip {
+  background: #1f2937;
+}

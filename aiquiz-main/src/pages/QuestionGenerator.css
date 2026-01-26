@@ -1,0 +1,215 @@
+.generator-page .question-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.preview-modal-backdrop .quiz-preview {
+  background: #f8fafc;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  padding: 1.5rem;
+}
+
+.preview-modal-backdrop .quiz-header-preview {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.preview-modal-backdrop .quiz-title-preview {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.preview-modal-backdrop .quiz-description-preview {
+  color: #475569;
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.question-preview {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 10px 25px rgba(15, 23, 42, 0.05);
+}
+
+.question-preview-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+.question-number-preview {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+  color: white;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 16px rgba(99, 102, 241, 0.3);
+}
+
+.question-text-preview {
+  font-size: 1.05rem;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.question-type-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-top: 0.5rem;
+}
+
+.question-type-single {
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+.question-type-multiple {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.question-type-fillblank {
+  background: #dcfce7;
+  color: #047857;
+}
+
+.question-type-matching {
+  background: #fce7f3;
+  color: #be185d;
+}
+
+.options-preview {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.option-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  box-shadow: 0 6px 12px rgba(15, 23, 42, 0.04);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.option-preview.selected {
+  border-color: #6366f1;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(99, 102, 241, 0.02));
+  box-shadow: 0 12px 24px rgba(99, 102, 241, 0.12);
+}
+
+.option-preview input {
+  transform: scale(1.1);
+}
+
+.matching-preview .matching-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.matching-preview .matching-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  padding: 0.65rem 0.9rem;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05);
+}
+
+.matching-preview .matching-item.definition-input {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.matching-preview .matching-item.definition-input input {
+  margin-top: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5f5;
+  padding: 0.5rem 0.75rem;
+}
+
+.matching-preview .item-number {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+}
+
+.nav-buttons {
+  margin-top: 1.75rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.nav-button {
+  min-width: 160px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.progress-container {
+  background: rgba(148, 163, 184, 0.12);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: #475569;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+.progress-bar-container {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.3);
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #6366f1 0%, #14b8a6 100%);
+}
+
+.hint-text {
+  color: #64748b;
+}
+
+.empty-state {
+  background: #f8fafc;
+  border: 1px dashed #cbd5f5;
+  border-radius: 12px;
+  padding: 2rem 1rem;
+}

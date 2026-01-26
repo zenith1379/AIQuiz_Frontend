@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>quiz</title>
+    <style>
+      /* Loading screen styles - inline để load ngay */
+      html {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        background: #f9fafb;
+      }
+      
+      body {
+        margin: 0;
+        padding: 0;
+        background: #f9fafb;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      
+      /* Prevent white flash */
+      #root {
+        min-height: 100vh;
+        background: #f9fafb;
+      }
+      
+      body.dark-mode {
+        background: #111827;
+      }
+      
+      body.dark-mode #root {
+        background: #111827;
+      }
+      
+      #loading-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        z-index: 10000;
+        transition: opacity 0.3s ease-out;
+        pointer-events: none;
+      }
+      
+      #loading-screen.active {
+        pointer-events: auto;
+      }
+      
+      #loading-screen.fade-out {
+        opacity: 0;
+        pointer-events: none;
+      }
+      
+      .loading-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 30px;
+        animation: fadeInDown 0.6s ease-out;
+      }
+      
+      .loading-brand svg {
+        width: 48px;
+        height: 48px;
+        color: #fff;
+        filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+      }
+      
+      .loading-brand span {
+        font-size: 32px;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: -0.5px;
+      }
+      
+      .loading-spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid rgba(255, 255, 255, 0.2);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      
+      .loading-text {
+        margin-top: 20px;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 14px;
+        font-weight: 500;
+        animation: pulse 1.5s ease-in-out infinite;
+      }
+      
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      
+      @keyframes pulse {
+        0%, 100% { opacity: 0.6; }
+        50% { opacity: 1; }
+      }
+      
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      /* Hide loading screen when React mounts */
+      #root:not(:empty) + #loading-screen {
+        display: none;
+      }
+
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+      <div class="loading-brand">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M11.251.068a.5.5 0 0 1 .227.58L9.677 6.5H13a.5.5 0 0 1 .364.843l-8 8.5a.5.5 0 0 1-.842-.49L6.323 9.5H3a.5.5 0 0 1-.364-.843l8-8.5a.5.5 0 0 1 .615-.09z"/>
+        </svg>
+        <span>QuizMaker</span>
+      </div>
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Loading your quiz experience...</div>
+    </div>
+    
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Mark loading screen as active initially
+      const loadingScreen = document.getElementById('loading-screen');
+      if (loadingScreen) {
+        loadingScreen.classList.add('active');
+      }
+      
+      // Hide loading screen when app is ready
+      function hideLoadingScreen() {
+        const loadingScreen = document.getElementById('loading-screen');
+        const root = document.getElementById('root');
+        
+        if (loadingScreen && root && root.children.length > 0) {
+          loadingScreen.classList.remove('active');
+          loadingScreen.classList.add('fade-out');
+          
+          setTimeout(() => {
+            if (loadingScreen.parentNode) {
+              loadingScreen.remove();
+            }
+          }, 300);
+        }
+      }
+      
+      // Try to hide when DOM is ready
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', hideLoadingScreen);
+      } else {
+        hideLoadingScreen();
+      }
+      
+      // Backup: remove loading screen after 2 seconds
+      setTimeout(hideLoadingScreen, 2000);
+    </script>
+  </body>
+</html>
